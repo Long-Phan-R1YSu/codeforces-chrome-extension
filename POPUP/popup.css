@@ -1,0 +1,319 @@
+/* ==========================================================================
+   MODERN AI DARK THEME - OPTIMIZED
+   ========================================================================== */
+
+:root {
+	--bg-color: #0a0c10;
+	--card-bg: rgba(255, 255, 255, 0.04);
+	--card-border: rgba(255, 255, 255, 0.08);
+	--accent-blue: #00f2ff;
+	--accent-purple: #7000ff;
+	--text-main: #ffffff;
+	--text-dim: #94a3b8;
+	--transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	width: 320px;
+	font-family: "Inter", sans-serif;
+	background-color: var(--bg-color);
+	color: var(--text-main);
+	overflow: hidden;
+	line-height: 1.5;
+}
+
+.container {
+	padding: 16px;
+	background: radial-gradient(
+		circle at 50% 0%,
+		rgba(112, 0, 255, 0.15) 0%,
+		transparent 70%
+	);
+}
+
+/* ====================== HEADER ====================== */
+
+.main-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.logo-wrapper {
+	position: relative;
+	width: 32px;
+	height: 32px;
+}
+
+.cf-logo {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	z-index: 2;
+	position: relative;
+}
+
+.logo-pulse {
+	position: absolute;
+	inset: 0;
+	background: var(--accent-blue);
+	filter: blur(10px);
+	border-radius: 50%;
+	opacity: 0.4;
+	animation: pulse-glow 3s infinite;
+}
+
+.brand-name {
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	background: linear-gradient(to right, #fff, var(--accent-blue));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.brand-status {
+	font-size: 9px;
+	font-weight: 600;
+	color: var(--accent-blue);
+	letter-spacing: 1px;
+	opacity: 0.7;
+}
+
+/* ====================== CARDS ====================== */
+
+.glass-card {
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	backdrop-filter: blur(10px);
+	border-radius: 14px;
+	padding: 14px;
+	margin-bottom: 12px;
+	transition: var(--transition);
+}
+
+.glass-card:hover {
+	border-color: rgba(0, 242, 255, 0.2);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.label-tiny {
+	font-size: 9px;
+	font-weight: 700;
+	color: var(--text-dim);
+	margin-bottom: 8px;
+	display: block;
+	letter-spacing: 0.5px;
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.section-title {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--text-main);
+}
+
+/* ====================== INPUTS & BUTTONS ====================== */
+
+.modern-select,
+#handle-input {
+	width: 100%;
+	background: rgba(0, 0, 0, 0.2);
+	border: 1px solid var(--card-border);
+	border-radius: 8px;
+	padding: 8px 10px;
+	color: #fff;
+	font-size: 12px;
+	outline: none;
+	transition: var(--transition);
+}
+
+.modern-select:focus,
+#handle-input:focus {
+	border-color: var(--accent-blue);
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.input-group {
+	display: flex;
+	gap: 8px;
+}
+
+.btn-primary {
+	background: linear-gradient(
+		135deg,
+		var(--accent-blue),
+		var(--accent-purple)
+	);
+	color: white;
+	border: none;
+	padding: 0 12px;
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 11px;
+	cursor: pointer;
+	transition: var(--transition);
+}
+
+.btn-primary:hover {
+	filter: brightness(1.2);
+	box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+/* ====================== LISTS ====================== */
+
+.handle-list {
+	list-style: none;
+	margin-top: 12px;
+}
+
+.handle-list li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px 10px;
+	background: rgba(255, 255, 255, 0.02);
+	border-radius: 6px;
+	margin-bottom: 6px;
+	border: 1px solid transparent;
+}
+
+.handle-list li:hover {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: var(--card-border);
+}
+
+.handle-name {
+	font-size: 12px;
+	color: var(--accent-blue);
+	font-weight: 500;
+}
+
+.remove-btn {
+	background: none;
+	border: none;
+	color: #ff4d4d;
+	cursor: pointer;
+	font-size: 14px;
+	opacity: 0.6;
+}
+
+.remove-btn:hover {
+	opacity: 1;
+}
+
+/* ====================== ANIMATIONS ====================== */
+
+@keyframes pulse-glow {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.3;
+	}
+	50% {
+		transform: scale(1.2);
+		opacity: 0.5;
+	}
+}
+
+.live-indicator {
+	font-size: 9px;
+	font-weight: 700;
+	color: #10b981;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.live-indicator span {
+	width: 5px;
+	height: 5px;
+	background: #10b981;
+	border-radius: 50%;
+	box-shadow: 0 0 8px #10b981;
+}
+
+.empty-state {
+	text-align: center;
+	font-size: 11px;
+	color: var(--text-dim);
+	padding: 16px;
+	border: 1px dashed var(--card-border);
+	border-radius: 8px;
+}
+
+/* ==========================================================================
+   SIDEBAR AC PEEK BOX (GIỮ NGUYÊN KHÔNG THAY ĐỔI THEO YÊU CẦU)
+   ========================================================================== */
+
+#cf-ac-peek-box {
+	margin: 10px 0;
+	background-color: #ffffff;
+	border: 1px solid #c0c0c0;
+	padding: 8px 10px;
+	font-size: 12px;
+	color: #000000;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.cf-ac-peek-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 6px;
+	font-weight: bold;
+	cursor: pointer;
+	color: #000058;
+	border-bottom: 1px solid #c0c0c0;
+	padding-bottom: 4px;
+}
+
+.cf-ac-peek-title {
+	color: #000058;
+}
+
+.cf-ac-peek-count {
+	color: #808080;
+}
+
+.cf-ac-peek-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.cf-ac-peek-list li {
+	padding: 3px 0;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.cf-ac-peek-list li:last-child {
+	border-bottom: none;
+}
+
+.cf-ac-peek-handle {
+	color: #3b5998;
+	text-decoration: none;
+}
+
+.cf-ac-peek-handle:hover {
+	text-decoration: underline;
+}
+
+#cf-ac-peek-box.collapsed .cf-ac-peek-toggle {
+	transform: rotate(-90deg);
+}

@@ -1,0 +1,48 @@
+{
+      "manifest_version": 3,
+      "name": "Vali",
+      "version": "1.1.0",
+      "description": "Theme Changer, AC Peek & Fast Submit",
+      "permissions": ["storage"],
+      "host_permissions": [
+            "https://codeforces.com/*",
+            "https://*.codeforces.com/*"
+      ],
+      "icons": {
+            "128": "ASSET/icon.png"
+      },
+      "action": {
+            "default_popup": "popup/popup.html",
+            "default_title": "Codeforces Tools"
+      },
+      "content_scripts": [
+            {
+                  "matches": [
+                        "https://codeforces.com/*",
+                        "https://*.codeforces.com/*"
+                  ],
+                  "css": [
+                        "CSS/dark-theme.css",
+                        "CSS/gruvbox-theme.css",
+                        "CSS/style.css",
+                        "CSS/fast-submit.css"
+                  ],
+                  "js": [
+                        "CONTENT/content.js",
+                        "CONTENT/fast-submit.js",
+                        "CONTENT/status-checker.js",
+                        "CONTENT/profile-stats.js"
+                  ],
+                  "run_at": "document_start"
+            }
+      ],
+      "web_accessible_resources": [
+            {
+                  "resources": ["ASSET/*.svg"],
+                  "matches": [
+                        "https://codeforces.com/*",
+                        "https://*.codeforces.com/*"
+                  ]
+            }
+      ]
+}

@@ -1,0 +1,331 @@
+/* ==========================================================================
+   CF FAST SUBMIT MODAL — Codeforces Style (Gọn, Sạch, Trực quan)
+   Giữ nguyên toàn bộ ID/class hiện có. Chỉ thêm mới các selector cho
+   .code-editor-wrapper / .code-line-numbers / .modal-close-btn (đi kèm
+   HTML mới trong fast-submit.js) và chỉnh giá trị style ở phần còn lại.
+   ========================================================================== */
+
+#cf-fast-submit-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(15, 17, 21, 0.55);
+	backdrop-filter: blur(2px);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	z-index: 10000;
+	font-family: verdana, arial, sans-serif;
+	opacity: 0;
+	transition: opacity 0.22s ease;
+}
+
+#cf-fast-submit-modal.show {
+	display: flex;
+	opacity: 1;
+}
+
+.modal-content {
+	background: #ffffff;
+	color: #2b2b2b;
+	width: 800px;
+	max-width: 95%;
+	border-radius: 10px;
+	padding: 0;
+	border: 1px solid #d6d6d6;
+	box-shadow:
+		0 12px 32px rgba(0, 0, 0, 0.22),
+		0 2px 6px rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+	transform: scale(0.96) translateY(6px);
+	transition:
+		transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+		box-shadow 0.22s ease;
+}
+
+#cf-fast-submit-modal.show .modal-content {
+	transform: scale(1) translateY(0);
+}
+
+.modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 12px 12px 18px;
+	background: linear-gradient(180deg, #fbfbfc 0%, #f2f3f5 100%);
+	border-bottom: 1px solid #e0e0e0;
+}
+
+#problem-title {
+	font-size: 16.5px;
+	font-weight: bold;
+	color: #3b5998;
+	letter-spacing: 0.1px;
+}
+
+/* Nút đóng (X) — vùng bấm lớn hơn, có hover rõ ràng */
+.modal-close-btn {
+	background: none;
+	border: none;
+	color: #9a9a9a;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 6px 11px;
+	border-radius: 6px;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.modal-close-btn:hover {
+	background: rgba(0, 0, 0, 0.06);
+	color: #333;
+}
+
+.modal-close-btn:active {
+	transform: translateY(1px);
+}
+
+.modal-body {
+	padding: 18px;
+}
+
+/* ---------- Khung editor: gutter số dòng + textarea, cuộn chung ---------- */
+
+.code-editor-wrapper {
+	display: flex;
+	align-items: stretch;
+	border: 1px solid #d3d3d3;
+	border-radius: 8px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	max-height: 460px;
+	background: #fcfcfd;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.code-editor-wrapper:focus-within {
+	border-color: #3b5998;
+	box-shadow: 0 0 0 3px rgba(59, 89, 152, 0.15);
+}
+
+.code-line-numbers {
+	flex: 0 0 auto;
+	padding: 12px 10px 12px 14px;
+	font-family:
+		"Cascadia Mono", "Fira Code", "Consolas", "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	color: #a3a3a3;
+	text-align: right;
+	white-space: pre;
+	user-select: none;
+	background: #f4f4f5;
+	border-right: 1px solid #e4e4e4;
+}
+
+.modal-body textarea {
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 400px;
+	background: #fcfcfd;
+	color: #1a1a1a;
+	border: none;
+	border-radius: 0;
+	padding: 12px 14px;
+	font-family:
+		"Cascadia Mono", "Fira Code", "Consolas", "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	resize: none; /* chiều cao giờ tự co giãn bằng JS, không kéo tay nữa */
+	outline: none;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.modal-body textarea::placeholder {
+	font-family: inherit;
+	color: #9a9a9a;
+}
+
+.code-editor-wrapper::-webkit-scrollbar {
+	width: 10px;
+}
+
+.code-editor-wrapper::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.code-editor-wrapper::-webkit-scrollbar-thumb {
+	background-color: #c7c7c7;
+	border-radius: 6px;
+	border: 2px solid #fcfcfd;
+}
+
+.modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	background: #f8f8f9;
+	border-top: 1px solid #ececec;
+}
+
+select {
+	padding: 6px 12px;
+	border: 1px solid #c2c2c2;
+	border-radius: 6px;
+	font-size: 13px;
+	background: #ffffff;
+	outline: none;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+select:hover {
+	border-color: #9a9a9a;
+}
+
+select:focus {
+	border-color: #3b5998;
+	box-shadow: 0 0 0 3px rgba(59, 89, 152, 0.15);
+}
+
+button {
+	padding: 7px 18px;
+	border-radius: 8px;
+	font-size: 13px;
+	cursor: pointer;
+	border: 1px solid #b3b3b3;
+	background: #ffffff;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		transform 0.08s ease,
+		box-shadow 0.15s ease;
+}
+
+button:active {
+	transform: translateY(1px);
+}
+
+button.btn-secondary {
+	color: #4a4a4a;
+	background: #f0f0f0;
+}
+
+button.btn-secondary:hover {
+	background: #e2e2e2;
+	border-color: #999;
+}
+
+button.btn-primary {
+	background: linear-gradient(180deg, #4a68a8 0%, #3b5998 100%);
+	color: #fff;
+	border-color: #33507f;
+	font-weight: bold;
+	box-shadow: 0 2px 6px rgba(59, 89, 152, 0.35);
+}
+
+button.btn-primary:hover {
+	background: linear-gradient(180deg, #3d5c94 0%, #2d4373 100%);
+	box-shadow: 0 3px 8px rgba(59, 89, 152, 0.45);
+}
+
+/* ==========================================================================
+   ADAPTIVE CHO DARK THEME
+   ========================================================================== */
+html.dark-theme #cf-fast-submit-modal {
+	background: rgba(0, 0, 0, 0.65);
+}
+
+html.dark-theme .modal-content {
+	box-shadow:
+		0 12px 32px rgba(0, 0, 0, 0.55),
+		0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-theme .modal-content,
+html.dark-theme .modal-header,
+html.dark-theme .modal-footer {
+	background: #1c1d21 !important;
+	color: #e8e8e8 !important;
+	border-color: #3a3a3f !important;
+}
+
+html.dark-theme .modal-header {
+	background: linear-gradient(180deg, #202126 0%, #1a1b1f 100%) !important;
+}
+
+html.dark-theme #problem-title {
+	color: #7aa6ff !important;
+}
+
+html.dark-theme .modal-close-btn {
+	color: #8a8b92 !important;
+}
+
+html.dark-theme .modal-close-btn:hover {
+	background: rgba(255, 255, 255, 0.08) !important;
+	color: #eee !important;
+}
+
+html.dark-theme .code-editor-wrapper {
+	background: #232428 !important;
+	border-color: #45464c !important;
+}
+
+html.dark-theme .code-editor-wrapper:focus-within {
+	border-color: #7aa6ff !important;
+	box-shadow: 0 0 0 3px rgba(122, 166, 255, 0.18) !important;
+}
+
+html.dark-theme .code-line-numbers {
+	background: #1c1d21 !important;
+	color: #5a5b62 !important;
+	border-color: #34353a !important;
+}
+
+html.dark-theme .modal-body textarea,
+html.dark-theme select {
+	background: #232428 !important;
+	color: #f2f2f2 !important;
+	border-color: #45464c !important;
+}
+
+html.dark-theme select:focus {
+	border-color: #7aa6ff !important;
+	box-shadow: 0 0 0 3px rgba(122, 166, 255, 0.18) !important;
+}
+
+html.dark-theme .code-editor-wrapper::-webkit-scrollbar-thumb {
+	background-color: #4a4b52 !important;
+	border-color: #232428 !important;
+}
+
+html.dark-theme button.btn-secondary {
+	background: #2c2d32 !important;
+	color: #d6d6d6 !important;
+	border-color: #4a4a52 !important;
+}
+
+html.dark-theme button.btn-secondary:hover {
+	background: #35363c !important;
+}
+
+html.dark-theme button.btn-primary {
+	background: linear-gradient(180deg, #5a7dc9 0%, #4a68a8 100%) !important;
+	border-color: #3d5c94 !important;
+	box-shadow: 0 2px 8px rgba(122, 166, 255, 0.25) !important;
+}
+
+html.dark-theme button.btn-primary:hover {
+	background: linear-gradient(180deg, #4f70b5 0%, #3d5c94 100%) !important;
+}

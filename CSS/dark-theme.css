@@ -1,0 +1,571 @@
+/* ==========================================================================
+   DARK THEME — Port từ LordLava/codeforces-darktheme
+   https://github.com/LordLava/codeforces-darktheme
+   Áp dụng khi <html> có class "dark-theme"
+
+   BẢN CHỈNH: nền dark nhẹ hơn (không dùng đen tuyệt đối #000),
+   chữ giảm độ sáng để đỡ chói mắt.
+   Chỉ thay đổi GIÁ TRỊ MÀU — không thêm/xóa/sửa bất kỳ id/class/selector nào.
+   ========================================================================== */
+
+html.dark-theme {
+      /* === Khung nền chung của hệ thống  === */
+      --backgroundGreyColor: #141414;
+      --tableGreyRow: #1c1c1c;
+      --borderSubtle: #262626;
+      --whiteTextColor: #c9c9c4;
+      --inputBoxBackgroundBorderColor: #242424;
+      --redColorJustPassesA11Y: #e0507a;
+
+      /* === Khung Chứa Code - Dark Cursor Style === */
+      --codeBg: #1c1c24;
+      --codeBorder: #32323f;
+      --codeText: #b8b8bf;
+
+      --codeComment: #e0507a;
+      --codeKeyword: #b28dd0;
+      --codeString: #8bad78;
+      --codeNumber: #c2925d;
+      --codeFunction: #569cd6;
+      --codePreproc: #c96b72;
+      --codeType: #4f9ca6;
+      --codeOperator: #9aa0ab;
+}
+
+/* ---------- NỀN / VIỀN ---------- */
+html.dark-theme body:not(.wysiwyg),
+html.dark-theme #header,
+html.dark-theme .lang-chooser,
+html.dark-theme .roundbox,
+html.dark-theme .bottom-links,
+html.dark-theme .datatable td:not(.dark),
+html.dark-theme .datatable td:not(.dark) div.dark,
+html.dark-theme .datatable th,
+html.dark-theme .datatable > div.dark,
+html.dark-theme #facebox .content,
+html.dark-theme .talk-content div[id^="history-text-content"] {
+      background: var(--backgroundGreyColor) !important;
+      background-color: var(--backgroundGreyColor) !important;
+}
+
+html.dark-theme .roundbox {
+      border: 1px solid var(--borderSubtle) !important;
+      border-radius: 6px;
+      position: relative;
+}
+
+html.dark-theme .roundbox-lt,
+html.dark-theme .roundbox-lb,
+html.dark-theme .roundbox-rt,
+html.dark-theme .roundbox-rb,
+html.dark-theme .datatable .lt,
+html.dark-theme .datatable .lb,
+html.dark-theme .datatable .rt,
+html.dark-theme .datatable .rb,
+html.dark-theme .datatable .ilt,
+html.dark-theme .datatable .irt {
+      display: none !important;
+}
+html.dark-theme .roundbox .caption {
+      color: #6d84b4 !important;
+}
+html.dark-theme .roundbox .titled {
+      border-bottom: 1px solid var(--borderSubtle) !important;
+}
+html.dark-theme .roundbox .bottom-links {
+      border-top: 1px solid var(--borderSubtle) !important;
+      background-color: #1e1e1e !important;
+      border-bottom-left-radius: 6px !important;
+      border-bottom-right-radius: 6px !important;
+}
+html.dark-theme .roundbox .dark {
+      background-color: #1e1e1e;
+}
+
+html.dark-theme .second-level-menu-list li {
+      border-radius: 5px !important;
+}
+
+html.dark-theme .spoiler-content,
+html.dark-theme .roundbox.highlight-blue {
+      background-color: hsl(240, 15%, 28%) !important;
+}
+
+html.dark-theme .topic .content {
+      border-left-color: #7a7a7a !important;
+}
+
+html.dark-theme .comment-table {
+      border-color: #6e6e6e !important;
+}
+
+html.dark-theme div.ttypography .bordertable thead th:not(:last-child) {
+      border-right-color: var(--borderSubtle);
+}
+
+/* ---------- INPUT / TEXTAREA ---------- */
+
+html.dark-theme .search,
+html.dark-theme .ac_input,
+html.dark-theme input[name$="Difficulty"],
+html.dark-theme input[type="text"],
+html.dark-theme #title,
+html.dark-theme #comment {
+      background-color: var(--inputBoxBackgroundBorderColor) !important;
+      border-color: var(--inputBoxBackgroundBorderColor) !important;
+      color: var(--whiteTextColor) !important;
+}
+
+html.dark-theme input[type="submit"],
+html.dark-theme input[type="button"],
+html.dark-theme input[type="file"] {
+      color: var(--whiteTextColor) !important;
+      background: #262626 !important;
+      border-color: #4a4a4a !important;
+      border-radius: 4px;
+}
+
+html.dark-theme textarea[name="input"],
+html.dark-theme textarea[name="output"],
+html.dark-theme #sourceCodeTextarea {
+      background-color: var(--codeBg) !important;
+      color: var(--codeText) !important;
+      border-color: var(--codeBorder) !important;
+}
+
+/* ---------- BẢNG (datatable / standings / status) ---------- */
+
+html.dark-theme td.dark,
+html.dark-theme td.dark div.dark,
+html.dark-theme .ttypography tbody tr:hover td,
+html.dark-theme .status-frame-datatable tr td.dark {
+      background-color: var(--tableGreyRow) !important;
+}
+
+html.dark-theme div.ttypography tbody tr:hover th {
+      color: #1a1a1a !important;
+      border-color: #1a1a1a !important;
+}
+
+html.dark-theme .datatable,
+html.dark-theme .status-frame-datatable {
+      color: var(--whiteTextColor) !important;
+      border-radius: 6px;
+      background-color: #333333 !important;
+}
+html.dark-theme .datatable td,
+html.dark-theme .datatable th {
+      border-top: 1px solid var(--borderSubtle) !important;
+      border-right: 1px solid var(--borderSubtle) !important;
+}
+
+/* highlight dòng của chính mình khi đang thi */
+html.dark-theme .comment-table.highlight-blue,
+html.dark-theme .comment-table.highlight,
+html.dark-theme .standings tr.highlighted-row td,
+html.dark-theme table tr.highlighted-row td,
+html.dark-theme .highlight-blue {
+      background-color: #182338 !important;
+}
+
+/* ===== VERDICT: chữ in hoa toàn bộ ===== */
+html.dark-theme .status-frame-datatable td:nth-child(6),
+html.dark-theme .status-verdict-cell,
+html.dark-theme .status-frame-datatable span[verdict],
+html.dark-theme .submissionVerdictWrapper {
+      text-transform: uppercase;
+}
+
+html.dark-theme .standings .cell-accepted,
+html.dark-theme .standings .cell-accepted-locked {
+      color: #4bb8d6 !important;
+      text-transform: uppercase;
+}
+html.dark-theme .standings .cell-challenged {
+      color: var(--redColorJustPassesA11Y) !important;
+      text-transform: uppercase;
+}
+html.dark-theme .standings .cell-passed-system-test {
+      color: #2e9e2e !important;
+      text-transform: uppercase;
+}
+
+/* contest chưa/đã giải hết trên trang gym/contest list */
+html.dark-theme
+      .datatable
+      td.state[style^="background-color: rgb(221, 238, 255);"] {
+      background-color: #2c2c2c !important;
+}
+html.dark-theme
+      .datatable
+      td.state[style^="background-color: rgb(212, 237, 201);"] {
+      background-color: #0f4a13 !important;
+}
+
+/* ---------- CODE BLOCK / PRE ---------- */
+
+html.dark-theme pre {
+      background-color: var(--codeBg) !important;
+}
+
+html.dark-theme body > pre,
+html.dark-theme div.ttypography pre,
+html.dark-theme .ttypography pre,
+html.dark-theme .source-code pre,
+html.dark-theme .codeforces-source pre,
+html.dark-theme .input pre,
+html.dark-theme .output pre,
+html.dark-theme pre.input,
+html.dark-theme pre.output,
+html.dark-theme pre.answer,
+html.dark-theme pre.checker,
+html.dark-theme pre.diagnostics {
+      color: var(--codeText) !important;
+}
+
+html.dark-theme pre *:not([class]),
+html.dark-theme pre span[class=""] {
+      color: var(--codeText) !important;
+}
+
+html.dark-theme div.ttypography .tt,
+html.dark-theme .search-help code {
+      color: var(--codeText) !important;
+      border-color: var(--codeBorder) !important;
+      background-color: #303030 !important;
+}
+
+html.dark-theme pre code {
+      background: transparent !important;
+      color: inherit !important;
+}
+
+/* ---------- SYNTAX HIGHLIGHTING ---------- */
+html.dark-theme .prettyprint,
+html.dark-theme .prettyprint * {
+      color: var(--codeText) !important;
+}
+html.dark-theme .prettyprint .com {
+      color: var(--codeComment) !important;
+      font-style: italic;
+}
+html.dark-theme .prettyprint .kwd {
+      color: var(--codeKeyword) !important;
+}
+html.dark-theme .prettyprint .typ {
+      color: #56b8cc !important;
+}
+html.dark-theme .prettyprint .str {
+      color: var(--codeString) !important;
+}
+html.dark-theme .prettyprint .lit {
+      color: var(--codeNumber) !important;
+}
+html.dark-theme .prettyprint .fun {
+      color: var(--codeFunction) !important;
+}
+html.dark-theme .prettyprint .pun,
+html.dark-theme .prettyprint .opn,
+html.dark-theme .prettyprint .clo {
+      color: #cfcfca !important;
+}
+html.dark-theme .prettyprint .pln {
+      color: var(--codeText) !important;
+}
+html.dark-theme .prettyprint .var,
+html.dark-theme .prettyprint .dec {
+      color: #d68a2a !important;
+}
+html.dark-theme .prettyprint .tag {
+      color: var(--codePreproc) !important;
+}
+html.dark-theme .prettyprint .atn {
+      color: var(--codeFunction) !important;
+}
+html.dark-theme .prettyprint .atv {
+      color: var(--codeString) !important;
+}
+
+/* ---------- POPUP XEM NHANH SOURCE (facebox) ---------- */
+html.dark-theme #facebox,
+html.dark-theme #facebox * {
+      background-color: var(--backgroundGreyColor) !important;
+      color: var(--whiteTextColor) !important;
+}
+
+html.dark-theme #facebox .prettyprint,
+html.dark-theme #facebox .prettyprint * {
+      color: inherit !important;
+}
+
+html.dark-theme #facebox .prettyprint .kwd {
+      color: var(--codeKeyword) !important;
+}
+html.dark-theme #facebox .prettyprint .com {
+      color: var(--codeComment) !important;
+      font-style: italic;
+}
+html.dark-theme #facebox .prettyprint .typ {
+      color: #56b8cc !important;
+}
+html.dark-theme #facebox .prettyprint .str {
+      color: var(--codeString) !important;
+}
+html.dark-theme #facebox .prettyprint .lit {
+      color: var(--codeNumber) !important;
+}
+html.dark-theme #facebox .prettyprint .fun {
+      color: var(--codeFunction) !important;
+}
+html.dark-theme #facebox .prettyprint .pun,
+html.dark-theme #facebox .prettyprint .opn,
+html.dark-theme #facebox .prettyprint .clo {
+      color: #cfcfca !important;
+}
+html.dark-theme #facebox .prettyprint .pln {
+      color: var(--codeText) !important;
+}
+html.dark-theme #facebox .prettyprint .var,
+html.dark-theme #facebox .prettyprint .dec {
+      color: #d68a2a !important;
+}
+
+html.dark-theme #facebox_overlay {
+      background: rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark-theme #facebox .close,
+html.dark-theme #facebox img.close {
+      filter: invert(0.85);
+}
+
+html.dark-theme #facebox ::-webkit-scrollbar-track {
+      background: var(--backgroundGreyColor) !important;
+}
+html.dark-theme #facebox ::-webkit-scrollbar-thumb {
+      background-color: #555 !important;
+      border-radius: 4px;
+}
+
+/* ---------- LINK / CHỮ ---------- */
+
+html.dark-theme a {
+      text-decoration: none;
+}
+
+html.dark-theme .second-level-menu ul li a:link,
+html.dark-theme .second-level-menu ul li a:visited,
+html.dark-theme span.verdict-unsuccessful-challenge,
+html.dark-theme span.cell-rejected,
+html.dark-theme a:not([href]):not(.rated-user),
+html.dark-theme a:link:not(.rated-user) {
+      color: var(--genericLinkBlueColor) !important;
+}
+html.dark-theme a:visited:not(.rated-user) {
+      color: var(--genericLinkVisitedBlueColor) !important;
+}
+html.dark-theme div.ttypography a:hover,
+html.dark-theme div.ttypography a:focus {
+      background-color: #14184a !important;
+}
+
+html.dark-theme .info,
+html.dark-theme .ttypography,
+html.dark-theme .ttypography table,
+html.dark-theme .ttypography h1,
+html.dark-theme .ttypography h2,
+html.dark-theme .ttypography h3,
+html.dark-theme .ttypography h4,
+html.dark-theme .ttypography h5,
+html.dark-theme .ttypography h6,
+html.dark-theme .right-meta,
+html.dark-theme .tickLabel,
+html.dark-theme .personal-sidebar,
+html.dark-theme .roundbox,
+html.dark-theme #footer,
+html.dark-theme .pagination,
+html.dark-theme #locationSelect,
+html.dark-theme #pageContent,
+html.dark-theme #pageContent > div:not(:first-child),
+html.dark-theme .lang-chooser,
+html.dark-theme .menu-list-container ul li a,
+html.dark-theme #header h3 {
+      color: var(--whiteTextColor) !important;
+}
+
+html.dark-theme div ul.menu-list li a:link,
+html.dark-theme div ul.menu-list li a:visited {
+      color: #c9c9c4 !important;
+}
+
+html.dark-theme blockquote {
+      color: #9a9a9a !important;
+}
+
+html.dark-theme span.contest-state-regular,
+html.dark-theme .countdown {
+      color: #a4a4a4 !important;
+}
+html.dark-theme .caption.titled,
+html.dark-theme .contest-state-phase {
+      color: #7d90b8 !important;
+}
+html.dark-theme .topic .title p {
+      color: #6f8fd6 !important;
+}
+html.dark-theme a:link.notice {
+      color: #a4a4a4 !important;
+}
+html.dark-theme .verdict-rejected {
+      color: #a9c8dc !important;
+      text-transform: uppercase;
+}
+
+/* ---------- MÀU RATING NGƯỜI DÙNG ---------- */
+html.dark-theme span.user-legendary::first-letter,
+html.dark-theme a.user-legendary::first-letter,
+html.dark-theme span.user-admin,
+html.dark-theme a.user-admin,
+html.dark-theme span.user-black,
+html.dark-theme a.user-black {
+      color: #d9d9d9 !important;
+}
+html.dark-theme tr.user-blue td,
+html.dark-theme span.user-blue,
+html.dark-theme a.user-blue {
+      color: #4d6fdb !important;
+}
+html.dark-theme tr.user-red td,
+html.dark-theme span.user-red,
+html.dark-theme a.user-red,
+html.dark-theme span.user-legendary,
+html.dark-theme a.user-legendary {
+      color: var(--redColorJustPassesA11Y) !important;
+}
+html.dark-theme tr.user-cyan td,
+html.dark-theme span.user-cyan,
+html.dark-theme a.user-cyan {
+      color: #1ba69b !important;
+}
+html.dark-theme tr.user-violet td,
+html.dark-theme span.user-violet,
+html.dark-theme a.user-violet {
+      color: #9a5cd6 !important;
+}
+html.dark-theme tr.user-gray td,
+html.dark-theme span.user-gray,
+html.dark-theme a.user-gray {
+      color: #8c8c8c !important;
+}
+
+/* ---------- ẢNH / LOGO / MATHJAX ---------- */
+
+html.dark-theme #header > div:first-child img,
+html.dark-theme ._logo_div img,
+html.dark-theme .sidebox img[alt="Logo"] {
+      background-color: #e6e6e6 !important;
+}
+
+html.dark-theme img[src^="//st.codeforces.com"]:not(.ajax-loading-gif),
+html.dark-theme img[src^="//sta.codeforces.com"]:not(.ajax-loading-gif),
+html.dark-theme img[src$="/lightning-16x16.png"],
+html.dark-theme img[src$="/ok-16x16.png"] {
+      background-color: rgba(255, 255, 255, 0) !important;
+}
+
+html.dark-theme div.ttypography .MathJax,
+html.dark-theme .tex-formula {
+      filter: invert(0.85) hue-rotate(180deg);
+}
+
+/* ---------- KHÁC ---------- */
+html.dark-theme .sidebar-menu ul li {
+      border: none !important;
+}
+html.dark-theme .sidebar-menu ul li:hover {
+      border: 1px solid #2e2e2e !important;
+      background-color: #2e2e2e !important;
+}
+
+html.dark-theme div.alert-success {
+      color: #0f5711 !important;
+      background-color: #7cc95f !important;
+}
+
+html.dark-theme table tbody tr th a img[alt^="Sort"] {
+      filter: invert(0.85);
+}
+
+html.dark-theme .problem-statement .test-example-line-even {
+      background-color: #262626 !important;
+}
+html.dark-theme .problem-statement .test-example-line-odd {
+      background-color: #2d2d2d !important;
+}
+html.dark-theme .usertalks tr.unread td {
+      background-color: #262626 !important;
+}
+
+html.dark-theme div.setting-name {
+      color: #6c8bcc !important;
+}
+
+html.dark-theme
+      div.diffHtmlTarget
+      .prettyprint
+      del[style^="background:#ff8080"] {
+      background: #6b1717 !important;
+}
+html.dark-theme
+      div.diffHtmlTarget
+      .prettyprint
+      ins[style^="background:#80ff80"] {
+      background: #0d3d0d !important;
+}
+html.dark-theme
+      div.diffHtmlTarget
+      .prettyprint
+      ins[style^="background:#80ff80"]
+      .lit {
+      background: #d68f8f !important;
+}
+
+/* Sidebar riêng — giữ đồng bộ theme */
+html.dark-theme #cf-magic-sidebar {
+      background: var(--backgroundGreyColor) !important;
+      color: var(--whiteTextColor) !important;
+}
+
+/* ==========================================================================
+   FIX: verdict-rejected 
+   ========================================================================== */
+html.dark-theme span.submissionVerdictWrapper span.verdict-rejected,
+html.dark-theme span.submissionVerdictWrapper span.verdict-rejected *,
+html.dark-theme .status-verdict-cell span.verdict-rejected,
+html.dark-theme .status-verdict-cell span.verdict-rejected * {
+      color: #e0507a !important;
+      text-transform: uppercase;
+}
+
+/* ==========================================================================
+   XỬ LÝ ẢNH SƠ ĐỒ / CÔNG THỨC
+   ========================================================================== */
+
+.dark-theme .problem-statement img,
+.dark-theme img.tex-graphics,
+.dark-theme img.tex-formula {
+      filter: invert(1) contrast(1.1) brightness(0.85) !important;
+      mix-blend-mode: lighten;
+      transition:
+            filter 0.2s ease,
+            background-color 0.2s ease;
+}
+
+.dark-theme .problem-statement img:hover,
+.dark-theme img.tex-graphics:hover,
+.dark-theme img.tex-formula:hover {
+      filter: none !important;
+      background-color: #ffffff !important;
+      padding: 6px;
+      border-radius: 4px;
+}

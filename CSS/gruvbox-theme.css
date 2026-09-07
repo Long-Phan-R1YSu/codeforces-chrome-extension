@@ -1,0 +1,572 @@
+/* ==========================================================================
+   GRUVBOX DARK THEME — Port từ LordLava/codeforces-darktheme
+   https://github.com/LordLava/codeforces-darktheme
+   Bảng màu: Gruvbox Dark (https://github.com/morhetz/gruvbox)
+   Áp dụng khi <html> có class "gruvbox-theme"
+   ========================================================================== */
+
+html.gruvbox-theme {
+      /* === Khung nền chung của hệ thống (Gruvbox bg) === */
+      --backgroundGreyColor: #282828; /* bg0 */
+      --tableGreyRow: #32302f; /* bg0_s */
+      --borderSubtle: #3c3836; /* bg1 */
+      --whiteTextColor: #ebdbb2; /* fg1 */
+      --inputBoxBackgroundBorderColor: #3c3836; /* bg1 */
+      --redColorJustPassesA11Y: #fb4934; /* bright red */
+
+      /* === Khung Chứa Code - Gruvbox Style === */
+      --codeBg: #282828; /* bg0 */
+      --codeBorder: #504945; /* bg2 */
+      --codeText: #ebdbb2; /* fg1 */
+
+      --codeComment: #928374; /* gray */
+      --codeKeyword: #fb4934; /* bright red */
+      --codeString: #b8bb26; /* bright green */
+      --codeNumber: #d3869b; /* bright purple */
+      --codeFunction: #b8bb26; /* bright green */
+      --codePreproc: #fe8019; /* bright orange */
+      --codeType: #fabd2f; /* bright yellow */
+      --codeOperator: #ebdbb2; /* fg1 */
+
+      /* helper vars dùng cho link (thiếu trong bản gốc nhưng được tham chiếu) */
+      --genericLinkBlueColor: #83a598; /* bright blue */
+      --genericLinkVisitedBlueColor: #d3869b; /* bright purple */
+}
+
+/* ---------- NỀN / VIỀN ---------- */
+html.gruvbox-theme body:not(.wysiwyg),
+html.gruvbox-theme #header,
+html.gruvbox-theme .lang-chooser,
+html.gruvbox-theme .roundbox,
+html.gruvbox-theme .bottom-links,
+html.gruvbox-theme .datatable td:not(.dark),
+html.gruvbox-theme .datatable td:not(.dark) div.dark,
+html.gruvbox-theme .datatable th,
+html.gruvbox-theme .datatable > div.dark,
+html.gruvbox-theme #facebox .content,
+html.gruvbox-theme .talk-content div[id^="history-text-content"] {
+      background: var(--backgroundGreyColor) !important;
+      background-color: var(--backgroundGreyColor) !important;
+}
+
+html.gruvbox-theme .roundbox {
+      border: 1px solid var(--borderSubtle) !important;
+      border-radius: 6px;
+      position: relative;
+}
+
+html.gruvbox-theme .roundbox-lt,
+html.gruvbox-theme .roundbox-lb,
+html.gruvbox-theme .roundbox-rt,
+html.gruvbox-theme .roundbox-rb,
+html.gruvbox-theme .datatable .lt,
+html.gruvbox-theme .datatable .lb,
+html.gruvbox-theme .datatable .rt,
+html.gruvbox-theme .datatable .rb,
+html.gruvbox-theme .datatable .ilt,
+html.gruvbox-theme .datatable .irt {
+      display: none !important;
+}
+html.gruvbox-theme .roundbox .caption {
+      color: #83a598 !important; /* bright blue */
+}
+html.gruvbox-theme .roundbox .titled {
+      border-bottom: 1px solid var(--borderSubtle) !important;
+}
+html.gruvbox-theme .roundbox .bottom-links {
+      border-top: 1px solid var(--borderSubtle) !important;
+      background-color: #3c3836 !important; /* bg1 */
+      border-bottom-left-radius: 6px !important;
+      border-bottom-right-radius: 6px !important;
+}
+html.gruvbox-theme .roundbox .dark {
+      background-color: #3c3836; /* bg1 */
+}
+
+html.gruvbox-theme .second-level-menu-list li {
+      border-radius: 5px !important;
+}
+
+html.gruvbox-theme .spoiler-content,
+html.gruvbox-theme .roundbox.highlight-blue {
+      background-color: #45403d !important; /* bg1.5, gruvbox neutral */
+}
+
+html.gruvbox-theme .topic .content {
+      border-left-color: #a89984 !important; /* fg4 */
+}
+
+html.gruvbox-theme .comment-table {
+      border-color: #665c54 !important; /* bg3 */
+}
+
+html.gruvbox-theme div.ttypography .bordertable thead th:not(:last-child) {
+      border-right-color: var(--borderSubtle);
+}
+
+/* ---------- INPUT / TEXTAREA ---------- */
+
+html.gruvbox-theme .search,
+html.gruvbox-theme .ac_input,
+html.gruvbox-theme input[name$="Difficulty"],
+html.gruvbox-theme input[type="text"],
+html.gruvbox-theme #title,
+html.gruvbox-theme #comment {
+      background-color: var(--inputBoxBackgroundBorderColor) !important;
+      border-color: var(--inputBoxBackgroundBorderColor) !important;
+      color: var(--whiteTextColor) !important;
+}
+
+html.gruvbox-theme input[type="submit"],
+html.gruvbox-theme input[type="button"],
+html.gruvbox-theme input[type="file"] {
+      color: var(--whiteTextColor) !important;
+      background: #3c3836 !important; /* bg1 */
+      border-color: #7c6f64 !important; /* bg4 */
+      border-radius: 4px;
+}
+
+html.gruvbox-theme textarea[name="input"],
+html.gruvbox-theme textarea[name="output"],
+html.gruvbox-theme #sourceCodeTextarea {
+      background-color: var(--codeBg) !important;
+      color: var(--codeText) !important;
+      border-color: var(--codeBorder) !important;
+}
+
+/* ---------- BẢNG (datatable / standings / status) ---------- */
+
+html.gruvbox-theme td.dark,
+html.gruvbox-theme td.dark div.dark,
+html.gruvbox-theme .ttypography tbody tr:hover td,
+html.gruvbox-theme .status-frame-datatable tr td.dark {
+      background-color: var(--tableGreyRow) !important;
+}
+
+html.gruvbox-theme div.ttypography tbody tr:hover th {
+      color: #1d2021 !important; /* bg0_h */
+      border-color: #1d2021 !important;
+}
+
+html.gruvbox-theme .datatable,
+html.gruvbox-theme .status-frame-datatable {
+      color: var(--whiteTextColor) !important;
+      border-radius: 6px;
+      background-color: #3c3836 !important; /* bg1 */
+}
+html.gruvbox-theme .datatable td,
+html.gruvbox-theme .datatable th {
+      border-top: 1px solid var(--borderSubtle) !important;
+      border-right: 1px solid var(--borderSubtle) !important;
+}
+
+/* highlight dòng của chính mình khi đang thi */
+html.gruvbox-theme .comment-table.highlight-blue,
+html.gruvbox-theme .comment-table.highlight,
+html.gruvbox-theme .standings tr.highlighted-row td,
+html.gruvbox-theme table tr.highlighted-row td,
+html.gruvbox-theme .highlight-blue {
+      background-color: #1d3030 !important; /* dark teal tint */
+}
+
+/* ===== VERDICT: chữ in hoa toàn bộ ===== */
+html.gruvbox-theme .status-frame-datatable td:nth-child(6),
+html.gruvbox-theme .status-verdict-cell,
+html.gruvbox-theme .status-frame-datatable span[verdict],
+html.gruvbox-theme .submissionVerdictWrapper {
+      text-transform: uppercase;
+}
+
+html.gruvbox-theme .standings .cell-accepted,
+html.gruvbox-theme .standings .cell-accepted-locked {
+      color: #8ec07c !important; /* bright aqua */
+      text-transform: uppercase;
+}
+html.gruvbox-theme .standings .cell-challenged {
+      color: var(--redColorJustPassesA11Y) !important;
+      text-transform: uppercase;
+}
+html.gruvbox-theme .standings .cell-passed-system-test {
+      color: #b8bb26 !important; /* bright green */
+      text-transform: uppercase;
+}
+
+/* contest chưa/đã giải hết trên trang gym/contest list */
+html.gruvbox-theme
+      .datatable
+      td.state[style^="background-color: rgb(221, 238, 255);"] {
+      background-color: #3c3836 !important; /* bg1 */
+}
+html.gruvbox-theme
+      .datatable
+      td.state[style^="background-color: rgb(212, 237, 201);"] {
+      background-color: #3c5a1f !important; /* dark green tint */
+}
+
+/* ---------- CODE BLOCK / PRE ---------- */
+
+html.gruvbox-theme pre {
+      background-color: var(--codeBg) !important;
+}
+
+html.gruvbox-theme body > pre,
+html.gruvbox-theme div.ttypography pre,
+html.gruvbox-theme .ttypography pre,
+html.gruvbox-theme .source-code pre,
+html.gruvbox-theme .codeforces-source pre,
+html.gruvbox-theme .input pre,
+html.gruvbox-theme .output pre,
+html.gruvbox-theme pre.input,
+html.gruvbox-theme pre.output,
+html.gruvbox-theme pre.answer,
+html.gruvbox-theme pre.checker,
+html.gruvbox-theme pre.diagnostics {
+      color: var(--codeText) !important;
+}
+
+html.gruvbox-theme pre *:not([class]),
+html.gruvbox-theme pre span[class=""] {
+      color: var(--codeText) !important;
+}
+
+html.gruvbox-theme div.ttypography .tt,
+html.gruvbox-theme .search-help code {
+      color: var(--codeText) !important;
+      border-color: var(--codeBorder) !important;
+      background-color: #3c3836 !important; /* bg1 */
+}
+
+html.gruvbox-theme pre code {
+      background: transparent !important;
+      color: inherit !important;
+}
+
+/* ---------- SYNTAX HIGHLIGHTING ---------- */
+html.gruvbox-theme .prettyprint,
+html.gruvbox-theme .prettyprint * {
+      color: var(--codeText) !important;
+}
+html.gruvbox-theme .prettyprint .com {
+      color: var(--codeComment) !important;
+      font-style: italic;
+}
+html.gruvbox-theme .prettyprint .kwd {
+      color: var(--codeKeyword) !important;
+}
+html.gruvbox-theme .prettyprint .typ {
+      color: #fabd2f !important; /* bright yellow */
+}
+html.gruvbox-theme .prettyprint .str {
+      color: var(--codeString) !important;
+}
+html.gruvbox-theme .prettyprint .lit {
+      color: var(--codeNumber) !important;
+}
+html.gruvbox-theme .prettyprint .fun {
+      color: var(--codeFunction) !important;
+}
+html.gruvbox-theme .prettyprint .pun,
+html.gruvbox-theme .prettyprint .opn,
+html.gruvbox-theme .prettyprint .clo {
+      color: #ebdbb2 !important; /* fg1 */
+}
+html.gruvbox-theme .prettyprint .pln {
+      color: var(--codeText) !important;
+}
+html.gruvbox-theme .prettyprint .var,
+html.gruvbox-theme .prettyprint .dec {
+      color: #fe8019 !important; /* bright orange */
+}
+html.gruvbox-theme .prettyprint .tag {
+      color: var(--codePreproc) !important;
+}
+html.gruvbox-theme .prettyprint .atn {
+      color: var(--codeFunction) !important;
+}
+html.gruvbox-theme .prettyprint .atv {
+      color: var(--codeString) !important;
+}
+
+/* ---------- POPUP XEM NHANH SOURCE (facebox) ---------- */
+html.gruvbox-theme #facebox,
+html.gruvbox-theme #facebox * {
+      background-color: var(--backgroundGreyColor) !important;
+      color: var(--whiteTextColor) !important;
+}
+
+html.gruvbox-theme #facebox .prettyprint,
+html.gruvbox-theme #facebox .prettyprint * {
+      color: inherit !important;
+}
+
+html.gruvbox-theme #facebox .prettyprint .kwd {
+      color: var(--codeKeyword) !important;
+}
+html.gruvbox-theme #facebox .prettyprint .com {
+      color: var(--codeComment) !important;
+      font-style: italic;
+}
+html.gruvbox-theme #facebox .prettyprint .typ {
+      color: #fabd2f !important; /* bright yellow */
+}
+html.gruvbox-theme #facebox .prettyprint .str {
+      color: var(--codeString) !important;
+}
+html.gruvbox-theme #facebox .prettyprint .lit {
+      color: var(--codeNumber) !important;
+}
+html.gruvbox-theme #facebox .prettyprint .fun {
+      color: var(--codeFunction) !important;
+}
+html.gruvbox-theme #facebox .prettyprint .pun,
+html.gruvbox-theme #facebox .prettyprint .opn,
+html.gruvbox-theme #facebox .prettyprint .clo {
+      color: #ebdbb2 !important; /* fg1 */
+}
+html.gruvbox-theme #facebox .prettyprint .pln {
+      color: var(--codeText) !important;
+}
+html.gruvbox-theme #facebox .prettyprint .var,
+html.gruvbox-theme #facebox .prettyprint .dec {
+      color: #fe8019 !important; /* bright orange */
+}
+
+html.gruvbox-theme #facebox_overlay {
+      background: rgba(29, 32, 33, 0.75) !important; /* bg0_h tint */
+}
+
+html.gruvbox-theme #facebox .close,
+html.gruvbox-theme #facebox img.close {
+      filter: invert(1);
+}
+
+html.gruvbox-theme #facebox ::-webkit-scrollbar-track {
+      background: var(--backgroundGreyColor) !important;
+}
+html.gruvbox-theme #facebox ::-webkit-scrollbar-thumb {
+      background-color: #665c54 !important; /* bg3 */
+      border-radius: 4px;
+}
+
+/* ---------- LINK / CHỮ ---------- */
+
+html.gruvbox-theme a {
+      text-decoration: none;
+}
+
+html.gruvbox-theme .second-level-menu ul li a:link,
+html.gruvbox-theme .second-level-menu ul li a:visited,
+html.gruvbox-theme span.verdict-unsuccessful-challenge,
+html.gruvbox-theme span.cell-rejected,
+html.gruvbox-theme a:not([href]):not(.rated-user),
+html.gruvbox-theme a:link:not(.rated-user) {
+      color: var(--genericLinkBlueColor) !important;
+}
+html.gruvbox-theme a:visited:not(.rated-user) {
+      color: var(--genericLinkVisitedBlueColor) !important;
+}
+html.gruvbox-theme div.ttypography a:hover,
+html.gruvbox-theme div.ttypography a:focus {
+      background-color: #1d3030 !important; /* dark teal tint */
+}
+
+html.gruvbox-theme .info,
+html.gruvbox-theme .ttypography,
+html.gruvbox-theme .ttypography table,
+html.gruvbox-theme .ttypography h1,
+html.gruvbox-theme .ttypography h2,
+html.gruvbox-theme .ttypography h3,
+html.gruvbox-theme .ttypography h4,
+html.gruvbox-theme .ttypography h5,
+html.gruvbox-theme .ttypography h6,
+html.gruvbox-theme .right-meta,
+html.gruvbox-theme .tickLabel,
+html.gruvbox-theme .personal-sidebar,
+html.gruvbox-theme .roundbox,
+html.gruvbox-theme #footer,
+html.gruvbox-theme .pagination,
+html.gruvbox-theme #locationSelect,
+html.gruvbox-theme #pageContent,
+html.gruvbox-theme #pageContent > div:not(:first-child),
+html.gruvbox-theme .lang-chooser,
+html.gruvbox-theme .menu-list-container ul li a,
+html.gruvbox-theme #header h3 {
+      color: var(--whiteTextColor) !important;
+}
+
+html.gruvbox-theme div ul.menu-list li a:link,
+html.gruvbox-theme div ul.menu-list li a:visited {
+      color: #fbf1c7 !important; /* fg0 */
+}
+
+html.gruvbox-theme blockquote {
+      color: #a89984 !important; /* fg4 */
+}
+
+html.gruvbox-theme span.contest-state-regular,
+html.gruvbox-theme .countdown {
+      color: #bdae93 !important; /* fg3 */
+}
+html.gruvbox-theme .caption.titled,
+html.gruvbox-theme .contest-state-phase {
+      color: #83a598 !important; /* bright blue */
+}
+html.gruvbox-theme .topic .title p {
+      color: #83a598 !important; /* bright blue */
+}
+html.gruvbox-theme a:link.notice {
+      color: #bdae93 !important; /* fg3 */
+}
+html.gruvbox-theme .verdict-rejected {
+      color: #83a598 !important; /* bright blue */
+      text-transform: uppercase;
+}
+
+/* ---------- MÀU RATING NGƯỜI DÙNG ---------- */
+html.gruvbox-theme span.user-legendary::first-letter,
+html.gruvbox-theme a.user-legendary::first-letter,
+html.gruvbox-theme span.user-admin,
+html.gruvbox-theme a.user-admin,
+html.gruvbox-theme span.user-black,
+html.gruvbox-theme a.user-black {
+      color: #fbf1c7 !important; /* fg0 */
+}
+html.gruvbox-theme tr.user-blue td,
+html.gruvbox-theme span.user-blue,
+html.gruvbox-theme a.user-blue {
+      color: #83a598 !important; /* bright blue */
+}
+html.gruvbox-theme tr.user-red td,
+html.gruvbox-theme span.user-red,
+html.gruvbox-theme a.user-red,
+html.gruvbox-theme span.user-legendary,
+html.gruvbox-theme a.user-legendary {
+      color: var(--redColorJustPassesA11Y) !important;
+}
+html.gruvbox-theme tr.user-cyan td,
+html.gruvbox-theme span.user-cyan,
+html.gruvbox-theme a.user-cyan {
+      color: #8ec07c !important; /* bright aqua */
+}
+html.gruvbox-theme tr.user-violet td,
+html.gruvbox-theme span.user-violet,
+html.gruvbox-theme a.user-violet {
+      color: #d3869b !important; /* bright purple */
+}
+html.gruvbox-theme tr.user-gray td,
+html.gruvbox-theme span.user-gray,
+html.gruvbox-theme a.user-gray {
+      color: #928374 !important; /* gray */
+}
+
+/* ---------- ẢNH / LOGO / MATHJAX ---------- */
+
+html.gruvbox-theme #header > div:first-child img,
+html.gruvbox-theme ._logo_div img,
+html.gruvbox-theme .sidebox img[alt="Logo"] {
+      background-color: #fbf1c7 !important; /* fg0 */
+}
+
+html.gruvbox-theme img[src^="//st.codeforces.com"]:not(.ajax-loading-gif),
+html.gruvbox-theme img[src^="//sta.codeforces.com"]:not(.ajax-loading-gif),
+html.gruvbox-theme img[src$="/lightning-16x16.png"],
+html.gruvbox-theme img[src$="/ok-16x16.png"] {
+      background-color: rgba(255, 255, 255, 0) !important;
+}
+
+html.gruvbox-theme div.ttypography .MathJax,
+html.gruvbox-theme .tex-formula {
+      filter: invert(1) hue-rotate(180deg) sepia(0.15);
+}
+
+/* ---------- KHÁC ---------- */
+html.gruvbox-theme .sidebar-menu ul li {
+      border: none !important;
+}
+html.gruvbox-theme .sidebar-menu ul li:hover {
+      border: 1px solid #504945 !important; /* bg2 */
+      background-color: #504945 !important; /* bg2 */
+}
+
+html.gruvbox-theme div.alert-success {
+      color: #1d2021 !important; /* bg0_h */
+      background-color: #b8bb26 !important; /* bright green */
+}
+
+html.gruvbox-theme table tbody tr th a img[alt^="Sort"] {
+      filter: invert(1);
+}
+
+html.gruvbox-theme .problem-statement .test-example-line-even {
+      background-color: #32302f !important; /* bg0_s */
+}
+html.gruvbox-theme .problem-statement .test-example-line-odd {
+      background-color: #3c3836 !important; /* bg1 */
+}
+html.gruvbox-theme .usertalks tr.unread td {
+      background-color: #32302f !important; /* bg0_s */
+}
+
+html.gruvbox-theme div.setting-name {
+      color: #83a598 !important; /* bright blue */
+}
+
+html.gruvbox-theme
+      div.diffHtmlTarget
+      .prettyprint
+      del[style^="background:#ff8080"] {
+      background: #7b1313 !important;
+}
+html.gruvbox-theme
+      div.diffHtmlTarget
+      .prettyprint
+      ins[style^="background:#80ff80"] {
+      background: #3c5a1f !important;
+}
+html.gruvbox-theme
+      div.diffHtmlTarget
+      .prettyprint
+      ins[style^="background:#80ff80"]
+      .lit {
+      background: #d3869b !important; /* bright purple */
+}
+
+/* Sidebar riêng — giữ đồng bộ theme */
+html.gruvbox-theme #cf-magic-sidebar {
+      background: var(--backgroundGreyColor) !important;
+      color: var(--whiteTextColor) !important;
+}
+
+/* ==========================================================================
+   FIX: verdict-rejected
+   ========================================================================== */
+html.gruvbox-theme span.submissionVerdictWrapper span.verdict-rejected,
+html.gruvbox-theme span.submissionVerdictWrapper span.verdict-rejected *,
+html.gruvbox-theme .status-verdict-cell span.verdict-rejected,
+html.gruvbox-theme .status-verdict-cell span.verdict-rejected * {
+      color: #fb4934 !important; /* bright red */
+      text-transform: uppercase;
+}
+
+/* ==========================================================================
+   XỬ LÝ ẢNH SƠ ĐỒ / CÔNG THỨC (CHỈ CHẠY KHI BẬT GRUVBOX THEME)
+   ========================================================================== */
+
+.gruvbox-theme .problem-statement img,
+.gruvbox-theme img.tex-graphics,
+.gruvbox-theme img.tex-formula {
+      filter: invert(0.92) contrast(1.15) brightness(0.92) sepia(0.12) !important;
+      mix-blend-mode: lighten;
+      transition:
+            filter 0.2s ease,
+            background-color 0.2s ease;
+}
+
+.gruvbox-theme .problem-statement img:hover,
+.gruvbox-theme img.tex-graphics:hover,
+.gruvbox-theme img.tex-formula:hover {
+      filter: none !important;
+      background-color: #fbf1c7 !important; /* fg0 */
+      padding: 6px;
+      border-radius: 4px;
+}

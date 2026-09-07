@@ -1,0 +1,154 @@
+/* ==========================================================================
+   AC PEEK BOX - NATIVE LOOK
+   Dựa trên class .roundbox mặc định của Codeforces
+   ========================================================================== */
+
+#cf-ac-peek-box {
+	margin: 1em 0;
+	padding: 0; /* Box mặc định của CF thường không có padding ở lớp ngoài cùng */
+	background-color: var(--tableLightRow, #fff);
+	border: 1px solid #b9b9b9; /* Màu border đặc trưng của CF */
+	border-radius: 4px; /* Chỉ bo góc rất nhẹ theo style .roundbox */
+	color: var(--textMain, #333);
+	width: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+/* Header: Giả lập thanh tiêu đề của Codeforces Sidebox */
+.cf-ac-peek-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 10px;
+	background-color: #f8f8f8;
+	border-bottom: 1px solid #b9b9b9;
+}
+
+.cf-ac-peek-title {
+	color: #008000;
+	font-weight: bold;
+	font-size: 13px;
+	text-transform: none;
+}
+
+.cf-ac-peek-count {
+	background-color: #eee;
+	color: #333 !important;
+	padding: 1px 6px;
+	border: 1px solid #b9b9b9;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: bold;
+}
+
+/* List Item: Kiểu danh sách đơn giản */
+.cf-ac-peek-list {
+	list-style: none;
+	padding: 8px 10px;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap; /* Cho phép các tên handle dàn hàng ngang */
+	gap: 12px;
+}
+
+.cf-ac-peek-list li {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: none;
+	display: flex;
+	align-items: center;
+}
+
+.cf-ac-peek-list li::before {
+	content: "•";
+	color: #ccc;
+	margin-right: 5px;
+}
+
+.cf-ac-peek-list a {
+	text-decoration: none;
+	display: inline-block;
+}
+
+/* Handle: Giữ nguyên màu xanh navy nhưng font cứng cáp hơn */
+.cf-ac-peek-handle {
+	color: #004a99 !important; /* Màu xanh link đặc trưng của CF */
+	font-family: "Fira Mono", monospace;
+	font-weight: 500;
+	font-size: 13px;
+}
+
+.cf-ac-peek-handle:hover {
+	text-decoration: underline; /* Chỉ underline khi hover đúng chất CF */
+}
+
+/* ---------- TƯƠNG THÍCH DARK THEME (Sử dụng biến hệ thống) ---------- */
+html.dark-theme #cf-ac-peek-box {
+	background-color: #1e1e1e !important;
+	border-color: #333 !important;
+}
+
+html.dark-theme .cf-ac-peek-header {
+	background-color: #252525 !important;
+	border-bottom-color: #333;
+}
+
+html.dark-theme .cf-ac-peek-title {
+	color: #4af54a;
+}
+
+html.dark-theme .cf-ac-peek-count {
+	background-color: #333;
+	border-color: #444;
+	color: #ccc !important;
+}
+
+html.dark-theme .cf-ac-peek-handle {
+	color: #4ea5ff !important;
+}
+
+/* ---------- FIX CHO MOBILE/BẢNG NHỎ ---------- */
+@media screen and (max-width: 600px) {
+	.cf-ac-peek-list {
+		flex-direction: column;
+		gap: 5px;
+	}
+}
+
+/* 2. Thay chữ "Accepted" thành "Passed" */
+/* .verdict-accepted {
+      font-size: 0 !important;
+}
+
+.verdict-accepted::after {
+      content: "Passed ";
+      font-size: 13px;
+      visibility: visible;
+} */
+
+/* 1. Ẩn chữ Accepted bên trong span bằng cách ép nó trong suốt hoặc thu gọn dòng */
+span.verdict-accepted {
+	color: transparent !important;
+	position: relative;
+	display: inline-block;
+}
+
+/* 2. Hiển thị chữ Passed đè lên đúng vị trí đó */
+span.verdict-accepted::after {
+	content: "Passed";
+	color: #05a024 !important;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: inherit;
+	visibility: visible;
+}
+
+/* 3. Đổi màu sắc cho toàn bộ ô chứa verdict nếu cần */
+td .verdict-accepted {
+	font-weight: bold;
+}

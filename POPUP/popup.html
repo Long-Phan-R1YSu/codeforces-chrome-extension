@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+	<head>
+		<meta charset="UTF-8" />
+		<title>CF Tools AI</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="popup.css" />
+	</head>
+	<body>
+		<div class="container">
+			<!-- Header Section -->
+			<header class="main-header">
+				<div class="logo-wrapper">
+					<img
+						src="/ASSET/cf-logo.png"
+						alt="Logo"
+						class="cf-logo"
+					/>
+					<div class="logo-pulse"></div>
+				</div>
+				<div class="brand-info">
+					<h1 class="brand-name">CF TOOLS</h1>
+					<span class="brand-status">AI ENGINE ACTIVE</span>
+				</div>
+			</header>
+
+			<main class="content">
+				<!-- Theme Section -->
+				<section class="glass-card">
+					<label class="label-tiny"
+						>SYSTEM APPEARANCE</label
+					>
+					<select id="theme-select" class="modern-select">
+						<option value="default">
+							🔘 Default (CF)
+						</option>
+						<option value="dark">🌙 Dark Mode</option>
+						<option value="gruvbox">🟤 Gruvbox</option>
+					</select>
+				</section>
+
+				<!-- AC Peek Section -->
+				<section class="glass-card">
+					<div class="card-header">
+						<h2 class="section-title">👀 AC PEEK</h2>
+						<div class="live-indicator">
+							<span></span>LIVE
+						</div>
+					</div>
+
+					<form
+						id="add-form"
+						class="input-group"
+						autocomplete="off"
+					>
+						<input
+							type="text"
+							id="handle-input"
+							placeholder="Enter handle..."
+							maxlength="40"
+							required
+						/>
+						<button type="submit" class="btn-primary">
+							ADD
+						</button>
+					</form>
+
+					<div id="empty-state" class="empty-state" hidden>
+						No active targets
+					</div>
+					<ul id="handle-list" class="handle-list"></ul>
+				</section>
+			</main>
+		</div>
+		<script src="popup.js"></script>
+	</body>
+</html>
